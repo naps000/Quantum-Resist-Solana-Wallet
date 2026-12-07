@@ -1,0 +1,12 @@
+node_modules/
+dist/
+app/dist/
+data/
+
+# Keys: never commit Falcon secrets, keystores, mnemonics or wallets
+keys/
+*.key
+*.keystore.json
+*keypair*.json
+id.json
+.env
