@@ -1,0 +1,39 @@
+{
+  "name": "quantum-resist-solana-wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Solana wallet controlled by a Falcon-512 post-quantum key (Blueshift Vector), with a CLI and a non-custodial Telegram wallet",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "qrw": "./src/cli.ts"
+  },
+  "scripts": {
+    "prepare": "node scripts/pin-program-id.mjs",
+    "qrw": "tsx src/cli.ts",
+    "bot": "node --env-file-if-exists=.env --import tsx src/bot/index.ts",
+    "build:app": "node scripts/build-app.mjs",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p app/tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.2",
+    "@noble/post-quantum": "0.6.1",
+    "@scure/bip39": "^1.6.0",
+    "@solana/web3.js": "3.2.1",
+    "grammy": "^1.48.0"
+  },
+  "devDependencies": {
+    "@blueshift-gg/solana-winternitz": "^0.3.0",
+    "@blueshift-gg/solana-xmss": "^0.1.0",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
